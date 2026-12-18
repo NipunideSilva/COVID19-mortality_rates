@@ -1,7 +1,11 @@
-# Shared contributions and release permissions
+# Contributions, names and rights
 
-Confirmed by Nipuni: graduate Bayesian Statistics final project with Thevasha and Dinuka; research design, hierarchical formulation, prior/likelihood selection, R/Stan implementation, inference/MCMC, diagnostics, visualization and report were shared. Data acquisition/preprocessing responsibility is unconfirmed. No independent doctoral-research or exclusive ownership claim.
+Nipuni de Silva, Thevasha Sathyakumar and Dinuka de Silva collaborated on this graduate Bayesian Statistics final project in Fall 2020, with instructor Dr. Joe Skufca. Model design, priors/likelihood, R/Stan code, inference/MCMC, diagnostics, visualization and report preparation were shared. Data acquisition/preprocessing responsibilities are unconfirmed; no exclusive code ownership or independent doctoral-research claim is made.
 
-Current project credit: Nipuni de Silva, Dinuka de Silva and Thevasha Sathyakumar. Nipuni confirms the full report names and that coauthors cleared shared code/figures for public redistribution. Future repository invitations are not a release gate. Four shared COVID source copies and three original figures are included in the candidate; original HTML/RDS, workbooks and instructional third-party examples remain excluded. No blanket license or WHO/population reuse permission is inferred. Raw patient records are not present, but provenance and rights still require clearance.
+## Historical spelling discrepancy
 
-**Course attribution:** Collaborative graduate coursework in Fall 2020 by Nipuni de Silva, Thevasha Sathyakumar and Dinuka de Silva, with course instructor Dr. Joe Skufca. The historical report spells Thevasha’s surname “Sathiyakumar”; the current acknowledgment follows the name confirmed by Nipuni. Dataset and instructional-material redistribution rights remain unconfirmed, so those materials are excluded.
+The original report credits **Thevasha Sathiyakumar**. Nipuni's confirmed current spelling is **Thevasha Sathyakumar**. Current project acknowledgments follow that confirmation; the historical report and unchanged Rmd/Stan sources retain their original text. These records differ and are not silently harmonized.
+
+## Materials and rights
+
+Coauthor permission covers the four included shared COVID Rmd/Stan files and three original figures. Workbooks, original HTML, compiled-model RDS and the instructional `Project_part3.Rmd`/`ratTumor.stan` examples are excluded. Dataset provenance and instructional-source rights remain unresolved. No blanket license, WHO/population reuse permission or sole-authorship claim is inferred. See [data notes](../data/README.md).

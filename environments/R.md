@@ -1,7 +1,9 @@
-# Dependencies and future execution
+# R/Stan environment and usage
 
-Four shared COVID R/Stan files are copied unchanged under src/historical/ with coauthor release clearance; the rat-tumor/part3 instructional copies remain ignored pending source-rights verification. No tested2020environment lockfile exists. Required packages observed: rstan,readxl,knitr,broom,gridExtra,tidyverse,foreign,ggplot2,dplyr,lubridate; all are locally available during this preparation. No installation or sampling was performed.
+The historical environment was not locked. Imports include `rstan`, `readxl`, `knitr`, `broom`, `gridExtra`, `tidyverse`, `foreign`, `ggplot2`, `dplyr` and `lubridate`; this is an inventory, not a tested compatibility specification. RStan also needs a compatible C++ toolchain.
 
-Inspection order: read docs/MODEL.md and LIMITATIONS.md; inspect Project.Rmd and principal covid19.stan; compare cached final HTML to its source; inspect alternate sources separately. Current Rmd/Stan syntax checks are not successful statistical reproduction. Modern Stan accepts the principal model but rejects the negative-binomial variant. Compiled RDS objects are version/platform dependent and are not posterior draws.
+Start with [MODEL.md](../docs/MODEL.md) and [LIMITATIONS.md](../docs/LIMITATIONS.md), then inspect `src/historical/R/Project.Rmd` and `src/historical/stan/covid19.stan`. Keep the alternate/report sources separate. The principal Stan source passed a later syntax check; the negative-binomial variant failed. Parsing does not reproduce posterior inference.
 
-Future execution requires authorization, data clearance, a verified workbook snapshot, an isolated output directory, and reviewed Windows paths. Only then could Project.Rmd/principal covid19.stan be executed as a new run with R/session/package/compiler versions and full diagnostics saved. Do not Run All or fit the unsuccessful variant as part of release preparation. Never overwrite the original cached figures/reports.
+Execution requires the unavailable workbook snapshot, verified exposure/population definitions, compatible package/compiler versions and portable paths in a separate working copy. Knit or fit only after those prerequisites are resolved; record session versions, input hashes, draws, divergences, treedepth, energy and predictive/sensitivity diagnostics in a new output directory. Do not overwrite historical figures. The repository has no turnkey fitting command because required data and a tested environment are absent.
+
+Compiled RDS objects are platform/version dependent and are not posterior draws. No fresh sampling or corrected analysis is represented by the included outputs.

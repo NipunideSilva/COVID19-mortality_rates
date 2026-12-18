@@ -1,35 +1,44 @@
 # Hierarchical Bayesian Modeling of COVID-19 Mortality
 
-**Collaborative graduate Bayesian Statistics coursework, Fall 2020 (final project, November 2020).** Nipuni de Silva collaborated with Thevasha and Dinuka. The project credits Nipuni de Silva, Dinuka de Silva and Thevasha Sathyakumar; Nipuni has confirmed the full report names and coauthor clearance for shared code/figures. Future collaborator invitations are not a release requirement.
+**Collaborative graduate Bayesian Statistics coursework, Fall 2020.** Nipuni de Silva, Thevasha Sathyakumar and Dinuka de Silva completed this final project with course instructor **Dr. Joe Skufca**. It studies population-adjusted reported death counts through hierarchical modeling and historical R/Stan inference.
 
-This historical project estimates population-adjusted mortality-rate parameters from reported death counts. It is graduate coursework, not independent doctoral research, clinical advice, excess-mortality analysis or causal inference.
+## Research question and methodology
+
+The main workbook contains 234 country/area/territory records. The implemented model uses a Poisson likelihood with population × nine-month exposure, a Gamma distribution for location rates and positive-constrained Normal hyperpriors:
+
+$$
+y_j\mid\theta_j\sim\operatorname{Poisson}(9n_j\theta_j),\qquad
+\theta_j\sim\operatorname{Gamma}(\alpha,\beta).
+$$
+
+Gamma uses shape/rate. The source constrains rates to [0,1], with `alpha ~ Normal(0,1)` and `beta ~ Normal(3000,1000)` on positive support. These are historical implementation choices, not independently validated epidemiological assumptions. [Model notes](docs/MODEL.md) distinguish hierarchical and earlier moment-matched calculations.
 
 ## Shared contributions
 
-Research design; hierarchical model formulation; prior/likelihood selection; R/Stan implementation; posterior/MCMC analysis; diagnostics; scientific visualization; and report preparation were shared. Nipuni’s responsibility for data acquisition/preprocessing is unconfirmed. Do not assign exclusive code, figure or experimental ownership.
+Research design, model formulation, priors/likelihood, R/Stan implementation, posterior/MCMC analysis, diagnostics, visualization and report preparation were shared. Individual data acquisition/preprocessing responsibilities are not established.
 
-## Data and model
+**Name discrepancy:** the original report credits “Thevasha Sathiyakumar”; the current acknowledgment uses **Thevasha Sathyakumar**, the spelling confirmed by Nipuni. Historical report and source text are preserved. See [attribution and rights](docs/ATTRIBUTION_AND_RIGHTS.md).
 
-The inspected main workbook has234country/area/territory rows; the report’s235-country statement is inconsistent. A179-row alternate workbook has no established purpose. WHO’s historical dashboard/table is cited, but extraction date, population vintage, exact aggregation window and redistribution terms require verification. Workbooks are excluded pending data clearance.
+## Historical findings and limitations
 
-The principal implementation models y_j~Poisson(9*n_j*theta_j), theta_j~Gamma(alpha,beta), with positive alpha/beta, theta in[0,1], alpha~Normal(0,1), beta~Normal(3000,1000). Exposure is population×nine months. The rate is per person-month under that assumption, not case-fatality risk or an individual prognosis. See [model notes](docs/MODEL.md).
+Cached RStan output records four NUTS chains with 2,000 iterations each, 1,000 warmup iterations each and 4,000 retained draws in total. Original figures include split-Rhat diagnostics, a USA rate trace and a posterior histogram.
 
-## Historical inference and findings
+![Historical USA rate posterior](results/figures/usa-posterior-distribution.png)
 
-Cached RStan output records NUTS, four chains,2,000iterations each,1,000warmup each and4,000retained draws in total. Original diagnostic/posterior figures include split Rhat, a USA parameter trace and its histogram. They are historical run records, not newly validated epidemiological estimates. Saved RDS files contain compiled stanmodel objects, not posterior draws.
+The histogram is an original model-specific historical output, not a current mortality forecast or individual clinical risk. Tiny values printed as 0.00 are rounded, rather than zero posterior estimates.
 
-Early rate/density formulas contain errors. The negative-binomial alternative is unsuccessful and fails the current parser. No posterior-predictive forecast, causal conclusion or clinical performance is claimed. See [historical limitations](docs/LIMITATIONS.md).
+Early rate/density expressions contain errors; the negative-binomial alternative is unsuccessful. Posterior draws and complete convergence/sensitivity/predictive diagnostics are unavailable. The report's 235-country statement differs from the 234-row main workbook. [Historical records](docs/HISTORICAL_RESULTS.md) and [limitations](docs/LIMITATIONS.md) retain these discrepancies. No excess-mortality, causal, clinical-performance or quantitative model-comparison result is claimed.
 
-## Organization and inspection
+## Data availability and usage
 
-- [docs/MODEL.md](docs/MODEL.md): inspected likelihood, priors and units.
-- [docs/HISTORICAL_RESULTS.md](docs/HISTORICAL_RESULTS.md): cached inference and run provenance.
-- [docs/LIMITATIONS.md](docs/LIMITATIONS.md): original errors and unfinished variants.
-- [data/README.md](data/README.md): schema/source/privacy limitations; no workbook published.
-- [environments/R.md](environments/R.md): package inventory and future run order.
-- [docs/ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md): shared roles and redistribution gates.
-- [docs/RELEASE_CANDIDATE.md](docs/RELEASE_CANDIDATE.md): exact authorized public allowlist and excluded-material inventory.
+Workbooks are excluded because their provenance and redistribution terms remain unresolved. WHO's historical dashboard is cited for deaths, but extraction date, population vintage and exact exposure window are not recoverable from the available records. The saved RDS objects are compiled Stan models, not fitted posterior chains; they are not distributed.
 
-All14 original files remain unchanged at their original locations and are ignored. Four byte-preserved shared COVID Rmd/Stan sources and three original figures are cleared for the candidate under src/historical/ and results/figures/. The instructional Project_part3.Rmd and ratTumor.stan copies remain ignored pending third-party provenance; workbooks, original HTML and compiled RDS are excluded. No analysis, sampling, installation or silent correction of original results was performed. The corresponding portfolio case study documents these same historical limitations.
+The repository includes four unchanged shared Rmd/Stan sources, three original figures and documentation. Inspect them alongside [environment and usage notes](environments/R.md); data gaps, legacy paths and the failed alternative prevent a complete clean-checkout reproduction. Instructional third-party examples are excluded. No model has been refitted for this documentation.
 
-**Course attribution:** Collaborative graduate coursework in Fall 2020 by Nipuni de Silva, Thevasha Sathyakumar and Dinuka de Silva, with course instructor Dr. Joe Skufca. The historical report spells Thevasha’s surname “Sathiyakumar”; the current acknowledgment follows the name confirmed by Nipuni. Dataset and instructional-material redistribution rights remain unconfirmed, so those materials are excluded.
+## Resources
+
+- [Artifact inventory and figure provenance](docs/ARTIFACTS.md).
+- [Data schema and provenance](data/README.md).
+- [Website case study](https://nipunidesilva.github.io/projects/hierarchical-bayesian-mortality-modeling/).
+
+No project-wide license or dataset-reuse permission is inferred. Shared code/figure permission does not extend to excluded datasets or instructional materials.
