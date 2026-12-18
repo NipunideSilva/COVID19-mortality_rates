@@ -1,0 +1,41 @@
+[
+  {
+    "project": "COVID",
+    "source": "A Bayesian approach to Model death rates due to COVID-19 around the world.html",
+    "source_sha256": "32bcb62fbc9d9f092dacc67c917a635c5d726ca6d609f980171c5589b91fcea2",
+    "original_embedded_figure": 5,
+    "review_asset": "review-assets/bayesian-mortality/mcmc-rhat-diagnostic.png",
+    "sha256": "a0a607ac4cf7da28bc7583f049a6002e6144081f2087f762878950299dd94bcf",
+    "width": 1344,
+    "height": 960,
+    "note": "Original final-report figure5, historical split Rhat histogram.",
+    "public_clearance": "Confirmed by Nipuni: figures cleared for public display; case remains unpublished pending review",
+    "website_asset": "assets/img/projects/bayesian-mortality/mcmc-rhat-diagnostic.png"
+  },
+  {
+    "project": "COVID",
+    "source": "A Bayesian approach to Model death rates due to COVID-19 around the world.html",
+    "source_sha256": "32bcb62fbc9d9f092dacc67c917a635c5d726ca6d609f980171c5589b91fcea2",
+    "original_embedded_figure": 7,
+    "review_asset": "review-assets/bayesian-mortality/usa-mcmc-trace.png",
+    "sha256": "bc7d71e28ebfebefab8544f4880fadffe67accad3b4cc5ce8227d1af29d31023",
+    "width": 1344,
+    "height": 960,
+    "note": "Original final-report figure7, four-chain theta[223] trace.",
+    "public_clearance": "Confirmed by Nipuni: figures cleared for public display; case remains unpublished pending review",
+    "website_asset": "assets/img/projects/bayesian-mortality/usa-mcmc-trace.png"
+  },
+  {
+    "project": "COVID",
+    "source": "A Bayesian approach to Model death rates due to COVID-19 around the world.html",
+    "source_sha256": "32bcb62fbc9d9f092dacc67c917a635c5d726ca6d609f980171c5589b91fcea2",
+    "original_embedded_figure": 8,
+    "review_asset": "review-assets/bayesian-mortality/usa-posterior-distribution.png",
+    "sha256": "cbd23aaa90a9e4490d465705f3c29727ab628a82225d7c311d761a42c3931cba",
+    "width": 1344,
+    "height": 960,
+    "note": "Original final-report figure8, historical USA rate-parameter posterior histogram.",
+    "public_clearance": "Confirmed by Nipuni: figures cleared for public display; case remains unpublished pending review",
+    "website_asset": "assets/img/projects/bayesian-mortality/usa-posterior-distribution.png"
+  }
+]

@@ -1,0 +1,16 @@
+# Preserve all original course materials locally until shared rights/data provenance clear.
+/*.Rmd
+/*.html
+/*.xlsx
+/*.rds
+/*.stan
+/src/historical/R/Project_part3.Rmd
+/src/historical/stan/ratTumor.stan
+/review-materials/
+/generated/
+/private/
+.Rhistory
+.RData
+.Renviron
+.Renviron.*
+.DS_Store

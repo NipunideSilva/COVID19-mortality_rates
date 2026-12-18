@@ -1,0 +1,5 @@
+# Shared contributions and release permissions
+
+Confirmed by Nipuni: graduate Bayesian Statistics final project with Thevasha and Dinuka; research design, hierarchical formulation, prior/likelihood selection, R/Stan implementation, inference/MCMC, diagnostics, visualization and report were shared. Data acquisition/preprocessing responsibility is unconfirmed. No independent doctoral-research or exclusive ownership claim.
+
+Original full report credits Nipuni de Silva, Dinuka de Silva and Thevasha Sathiyakumar. Nipuni confirms the full report names and that coauthors cleared shared code/figures for public redistribution. Future repository invitations are not a release gate. Four shared COVID source copies and three original figures are included in the candidate; original HTML/RDS, workbooks and instructional third-party examples remain excluded. No blanket license or WHO/population reuse permission is inferred. Raw patient records are not present, but provenance and rights still require clearance.

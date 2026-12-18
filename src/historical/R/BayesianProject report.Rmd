@@ -1,0 +1,192 @@
+
+---
+title:  A Bayesian approach to Model death rates due to COVID-19 around the world
+
+author: Nipuni De Silva
+        Dinuka De Silva 
+        Thevasha Sathiyakumar
+date:    "13 November, 2020"
+output: 
+  html_notebook:
+        toc: yes
+        toc_float: true
+---
+
+## Introduction
+
+Covid-19 is a global health event of the twenty-first century.In this project we use the Bayesian statistical approach to estimate the empirical cumulative population death rate due to the coronavirus disease for different countries. According to the data obtain from WHO.org[1], we consider the mortality rates due to COVID-19 over 235 countries and mortality rates calculated from 09th February to 09th November in 2020. Then using these data we are discussing how we used it to estimate the parameters and distributions to relate our problem. After that we used the Hierarchical model approach as explain in Bayesian Data Analysis by Gelman[2] to look at the mortality rate due to COVID-19 in more Bayesian manner. 
+
+
+## Estimate mortality rates
+
+When we calculate the mortality rate due to COVID there are some countries which have less population and few number of deaths or no deaths and also there are some countries which has large population and some of have higher mortality and some has average mortality. This misleading pattern of mortality rate happens because of sample size and then using these raw values we did model based approch to dig into the problem. Since there no information other than the data (total number of deaths in each country) is available to distinguish the mortality rate parameters among different countries we assume the excahangability among the mortality parameters in their prior distribution. 
+
+### Model
+Here in this project, we assumed Poisson distribution with mean $\lambda$, where this $\lambda=n\theta$ and $n$ represent by exposure population and $\theta$ represent by the mortality rate, to estimate the mortality in each country $j$ in the certain time period by using,
+$$y_j\sim Poisson(9n_j\theta_j)$$. 
+where $y_i$ represented that the number of deaths in country $j$ due to COVID-19 from 09th Feb. to 09th Nov., $n_j$ is the $j^{th}$country population in 2020 and $\theta_j$ is the death rate in $j^{th}$country. Since we are considering $9$ months, we have $9n_j\theta_j$ instead of $n_j\theta_j$. Further, since we do Bayesian approach we need to have prior distribution of $\theta_j$ and we assume that $\theta_j$ has gamma distribution as the prior distribution, which is also conjugate to Poisson distribution. Here is the reasonable prior distribution,
+$$\theta_j\sim Gamma(0.05775,3123.42076)$$
+Since the data is the most dominant part in prior distribution, let's discuss the way we obtained $\alpha$ and $\beta$ in Gamma distribution using our data.
+
+### Constructing a prior distribution
+
+When introducing the model, we picked the gamma distribution for mathematical convenience. Therefore let's explain how the two parameters $\alpha$ and $\beta$ can be estimated from data to match the distribution of the observed COVID-19 mortality rates. 
+Under the model, the observed count $y_j$ for any country $j$ comes from the predictive distribution,
+$p(y_j) =\int p(y_j |\theta_j)p(\theta_j)d\theta_j $, which in this case is $Neg-bin(\alpha,\frac{\beta}{9n_j})$. Then we can find the mean and variance of this distribution by using mean and variance formula $(1.8)$ and $(1.9)$, as follows:
+$$E(y_i)=9n_j\frac{\alpha}{\beta}$$
+$$var(y_i)=9n_j\frac{\alpha}{\beta}+(9n_j)^2\frac{\alpha}{\beta^2}$$
+Then by solving above two equation we can obtained $\alpha$ and $\beta$ parameters such that,
+$$\alpha=\frac{(E(y_i))^2}{var(y_i)-E(y_i)}$$
+$$\beta=\frac{9n_j\alpha}{E(y_i)}$$
+Matching the observed mean and variance to their expectations and solving for $\alpha$ and $\beta$
+yields the parameters of the prior distribution $Gamma(0.05775,3123.42076)$[2].
+
+### Result in part 1
+
+According to the above figures we can see that prior distribution $Gamma(0.05775,3123.42076)$ is a reasonable choice for explain this problem. Later in this project we are discussing hierarchical model approach for our model to explain in more direct Bayesian manner as well.
+
+
+### Posterior Distribution of $\theta_j$
+
+By using the prior distribution, we can obtain the resulting posterior distribution as follows:
+$$\theta_j|y_j \sim Gamma(0.05775 + y_i , 13123.42076 + 9n_j)$$
+Also this distribution along with mean and variance such as,
+$$E(\theta_j|y_j)=\frac{0.05775 + y_i}{13123.42076 + 9n_j}$$
+$$var(\theta_j|y_j)=\frac{0.05775 + y_i}{(13123.42076 + 9n_j)^2}$$
+Now we can use our posterior distribution along with $Gamma(0.05775,3123.42076)$ and $Poisson(9n_j\theta_j$ by simulating 500 (say) values of$y_j$ from predictive distribution $Neg-bin(0.05775,3123.42076/9n_j)$ to predict the number of death due to COVID-19 for next 9 months period.
+
+
+
+
+## Hierarchical Model Approach
+In the first part we obtained the prior distribution $$\theta_j\sim Gamma(0.05775,3123.42076)$$ which we constructed by matching the moments  but this can be difficult to apply in general. Therefore we estimated the prior distributions in a more direct Bayesian manner, using hierarchical models. This model make use of hyperparameters and hyper priors in deriving the posterior distribution.
+
+The hierarchical model is described as follows:
+
+Model: $$y_i|\theta_{j}, \phi \sim Poisson(9n_j\theta_j)$$
+Prior:  $$ \theta_{i} \sim Gamma(\alpha,\beta)$$
+Hyper prior:  $$ \alpha \sim Normal(2,2)$$ and $$ \beta \sim Normal(1000,1000)$$
+
+We constrain the hyperparameters into a finite region based on the substantive knowledge from previous non hierarchincal method ($alpha=0.0577$ and $ beta=3123.42076$ )
+
+The posterior distribution for all unknown parameters is given by
+$$ p(\theta_{j},\alpha,\beta|y_i)\propto p(y_i|\theta_{j}) p(\theta_{j}|\alpha,\beta)p(\alpha,\beta)$$
+
+To obtain samples from the posterior distribution we used  of Hamiltonian MCMC methods which are implemented using the R package RStan
+
+
+
+```{r}
+library(knitr)
+library(lubridate) # working with dates
+library(broom)
+library(gridExtra)
+library(tidyverse) # data manipulation and visualization - loads several packages
+
+library(foreign)
+library(ggplot2)
+library(dplyr)
+library(readxl)
+
+```
+.
+
+```{r}
+library ("rstan")
+setwd("D:/CU Academic/Year 2/Bayesian Analysis/Project/COVID19")
+rstan_options(auto_write = TRUE) # recommended option - writes the compiled model
+options(mc.cores = parallel::detectCores())
+```
+### Required data (Number of deaths and population of each country)
+
+```{r}
+df1<- read_excel("covid.xlsx")
+str(df1)
+
+
+y=df1$`Total Deaths`
+n=df1$population
+N=nrow(df1)
+
+
+data1<-list(N=as.numeric(N),y=as.numeric(y),n=as.numeric(n))
+```
+
+
+We created the stan file for this hierarchical model. Then using the command `stan` we fit the  model to the data by specifying  number of Markov chains as 4 and the number of warmup iterations per chain as 2000.
+
+
+```{r}
+RT_fit=stan(file = "covid19.stan",data = data1,iter=2000,chains = 4)
+print(RT_fit)
+```
+### Result in part 2- output of the posterior sampling
+
+The extract function  returns a list with named components corresponding to the model parameters$\theta_j$. As the death rates of lots of countries are very low the means, medians, quantiles are zero in two digits. These values matches closely with data. R hat values Values closer to one indicate convergence of a random Markov Chain to the underlying distribution.  
+
+
+Here we want to estimate the death rate in United States so we choose index column 223.
+
+
+```{r fig.height=13}
+stan_plot(RT_fit,pars = "theta") 
+```
+
+
+
+The following convergence plot for covid death rate in USA shows the generated chains are stabilized.
+
+```{r}
+stan_trace(RT_fit,pars=c("theta[223]"))+
+  labs(x="second half of chain",y="death rate in USA")
+```
+
+
+
+```{r}
+stan_hist(RT_fit,pars=c("theta[223]"))+
+  labs(title="Distribution for death rate in USA",x = "death rate")
+```
+
+
+We can also look at some plots to help us assess convergence of the estimators.
+
+```{r}
+stan_rhat(RT_fit)+
+  labs(x="Rhat statistic")
+```
+
+
+
+## Discussion:
+
+
+We choose likelihood model as Poisson distribution as these deaths due to Covid-19 as these are count of individual events which occur at a given rate and independently of other events. However, this model may not realistic as the mean and variance of this distribution are not the same, and equal λ. 
+
+As a future work we would like to use the liklihood as the negative binomial because it has 2 parameters; one parameter is the expected value and another parameter which governs the degree of overdispersion in the data. This choice of likelihood may provide the flexibility to handle data with a variance that exceeds the mean.Furthermore, negative binomial can be used to model the count of events for which the occurrence of one event makes it more likely that another will also occur.  Deaths due to SARS-CoV-2 is more in countries which has more positive cases of elderly people compared to the countries which has positive cases of healthy adults.
+
+
+
+## Reference
+[1] https://covid19.who.int/table
+
+[2] Andrew Gelman, John B. Carlin, Hal S. Stern, David B. Dunson, AkiVehtari, and Donald B. Rubin, "Bayesian Data Analysis" 
+
+[3]C. Bayes and V. S. Y. Rosas and L. Valdivieso,"Modelling death rates due to COVID-19: A Bayesian approach",arXiv: Applications 2020
+}
+
+
+
+
+
+
+
+
+ 
+
+```{r}
+
+```
+
+
+
