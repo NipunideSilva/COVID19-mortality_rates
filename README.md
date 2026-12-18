@@ -1,6 +1,6 @@
 # Hierarchical Bayesian Modeling of COVID-19 Mortality
 
-**Graduate Bayesian Statistics course final project, November2020.** Nipuni de Silva collaborated with Thevasha and Dinuka. Original reports credit Nipuni de Silva, Dinuka de Silva and Thevasha Sathiyakumar; Nipuni has confirmed the full report names and coauthor clearance for shared code/figures. Future collaborator invitations are not a release requirement.
+**Collaborative graduate Bayesian Statistics coursework, Fall 2020 (final project, November 2020).** Nipuni de Silva collaborated with Thevasha and Dinuka. The project credits Nipuni de Silva, Dinuka de Silva and Thevasha Sathyakumar; Nipuni has confirmed the full report names and coauthor clearance for shared code/figures. Future collaborator invitations are not a release requirement.
 
 This historical project estimates population-adjusted mortality-rate parameters from reported death counts. It is graduate coursework, not independent doctoral research, clinical advice, excess-mortality analysis or causal inference.
 
@@ -28,6 +28,8 @@ Early rate/density formulas contain errors. The negative-binomial alternative is
 - [data/README.md](data/README.md): schema/source/privacy limitations; no workbook published.
 - [environments/R.md](environments/R.md): package inventory and future run order.
 - [docs/ATTRIBUTION_AND_RIGHTS.md](docs/ATTRIBUTION_AND_RIGHTS.md): shared roles and redistribution gates.
-- [docs/RELEASE_CANDIDATE.md](docs/RELEASE_CANDIDATE.md): exact documentation-only public allowlist and held source/media inventory.
+- [docs/RELEASE_CANDIDATE.md](docs/RELEASE_CANDIDATE.md): exact authorized public allowlist and excluded-material inventory.
 
-All14 original files remain unchanged at their original locations and are ignored. Four byte-preserved shared COVID Rmd/Stan sources and three original figures are cleared for the candidate under src/historical/ and results/figures/. The instructional Project_part3.Rmd and ratTumor.stan copies remain ignored pending third-party provenance; workbooks, original HTML and compiled RDS are excluded. No analysis, sampling, installation or silent correction of original results was performed. The website case study remains unpublished.
+All14 original files remain unchanged at their original locations and are ignored. Four byte-preserved shared COVID Rmd/Stan sources and three original figures are cleared for the candidate under src/historical/ and results/figures/. The instructional Project_part3.Rmd and ratTumor.stan copies remain ignored pending third-party provenance; workbooks, original HTML and compiled RDS are excluded. No analysis, sampling, installation or silent correction of original results was performed. The corresponding portfolio case study documents these same historical limitations.
+
+**Course attribution:** Collaborative graduate coursework in Fall 2020 by Nipuni de Silva, Thevasha Sathyakumar and Dinuka de Silva, with course instructor Dr. Joe Skufca. The historical report spells Thevasha’s surname “Sathiyakumar”; the current acknowledgment follows the name confirmed by Nipuni. Dataset and instructional-material redistribution rights remain unconfirmed, so those materials are excluded.
